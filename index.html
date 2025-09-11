@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Lab 4</title>
+  </head>
+  <body>
+    <div class="task-1">
+      <button id="promiseButton">Нажми меня!</button>
+      <span id="promiseMessage"></span>
+    </div>
+
+    <div class="resources">
+      <div class="addButtons">
+        <button id="addIron">Добыть железо</button>
+        <button id="addWood">Добыть дерево</button>
+        <button id="addStone">Добыть камень</button>
+      </div>
+    </div>
+    <dialog id="inventoryModal">
+      <p>Инвентарь</p>
+      <div class="resources">
+        <div class="countResources">
+          <span id="addIronCounter">Железо: </span>
+          <span id="addIronCounterValue"></span>
+          <span id="addWoodCounter">Дерево: </span>
+          <span id="addWoodCounterValue"></span>
+          <span id="addStoneCounter">Камень: </span>
+          <span id="addStoneCounterValue"></span>
+        </div>
+      </div>
+    </dialog>
+    <div class="inventory">
+      <button
+        type="button"
+        id="inventoryButton"
+        onclick="window.inventoryModal.showModal()"
+      >
+        Открыть инвентарь
+      </button>
+    </div>
+    <div class="crafts">
+      <button id="craftPickaxe">Скрафтить кирку</button>
+      <span id="craftMessage"></span>
+      <div class="loaderContainer">
+        <div class="loaderInner"></div>
+        <div class="loaderOuter"></div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
