@@ -16,16 +16,18 @@ const craftMessage = document.getElementById('craftMessage');
 const progressBar = document.querySelector('.loaderOuter');
 let progress = 0;
 
-let ironCount = 0;
-let woodCount = 0;
-let stoneCount = 0;
-
 const ironPickaxe = {
   craftingTime: 2000,
   requiredItems: {
     iron: 3,
     wood: 2,
   },
+};
+
+const inventory = {
+  iron: 0,
+  wood: 0,
+  stone: 0,
 };
 
 function job() {
@@ -40,8 +42,7 @@ function job() {
   });
 }
 
-function craft() {
-  // Добавить try catch
+function craft(object) {
   const promise = new Promise((resolve, reject) => {
     try {
       craftPickaxe.disabled = true;
@@ -49,6 +50,10 @@ function craft() {
       const timeOut = setTimeout(() => {
         if (chance > 0.5) {
           craftMessage.textContent = 'Предмет успешно скрафчен!';
+          inventory.iron -= object.requiredItems.iron;
+          inventory.wood -= object.requiredItems.wood;
+          addIronCounter.textContent = inventory.iron;
+          addWoodCounter.textContent = inventory.wood;
           resolve('Предмет успешно скрафчен!');
         } else {
           craftMessage.textContent = 'Предмет не удалось скрафтить :(';
@@ -68,17 +73,13 @@ function craft() {
 
 function craftPickaxeProcess() {
   if (
-    ironCount < ironPickaxe.requiredItems.iron ||
-    woodCount < ironPickaxe.requiredItems.wood
+    inventory.iron < ironPickaxe.requiredItems.iron ||
+    inventory.wood < ironPickaxe.requiredItems.wood
   ) {
     craftMessage.textContent = 'Не достаточно ресурсов!';
     return new Error('Предмет не удалось скрафтить!');
   } else {
-    ironCount -= 3;
-    addIronCounter.textContent = ironCount;
-    woodCount -= 2;
-    addWoodCounter.textContent = woodCount;
-    return craft();
+    craft(ironPickaxe);
   }
 }
 
@@ -103,17 +104,17 @@ function loader() {
 promiseButton.addEventListener('click', job);
 
 addIron.addEventListener('click', () => {
-  ironCount += 1;
-  addIronCounter.textContent = ironCount;
+  inventory.iron += 1;
+  addIronCounter.textContent = inventory.iron;
 });
 
 addWood.addEventListener('click', () => {
-  woodCount += 1;
-  addWoodCounter.textContent = woodCount;
+  inventory.wood += 1;
+  addWoodCounter.textContent = inventory.wood;
 });
 addStone.addEventListener('click', () => {
-  stoneCount += 1;
-  addStoneCounter.textContent = stoneCount;
+  inventory.stone += 1;
+  addStoneCounter.textContent = inventory.stone;
 });
 
 inventoryModal.addEventListener('click', (event) => {
@@ -124,8 +125,8 @@ inventoryModal.addEventListener('click', (event) => {
 
 craftPickaxe.addEventListener('click', (event) => {
   if (
-    ironCount >= ironPickaxe.requiredItems.iron &&
-    woodCount >= ironPickaxe.requiredItems.wood
+    inventory.iron >= ironPickaxe.requiredItems.iron &&
+    inventory.wood >= ironPickaxe.requiredItems.wood
   ) {
     loader(event);
   }
